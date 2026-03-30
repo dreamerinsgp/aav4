@@ -3,7 +3,10 @@ src = 'src'
 test = 'tests'
 out = 'out'
 libs = ['lib']
-fs_permissions = [{ access = "read", path = "tests/helpers/mocks/JsonBindings.sol" }]
+fs_permissions = [
+  { access = "read", path = "tests/helpers/mocks/JsonBindings.sol" },
+  { access = "read", path = "./.env" },
+]
 skip = ["tests/helpers/mocks/JsonBindings.sol"]
 solc_version = "0.8.28"
 evm_version = "cancun"
@@ -31,7 +34,7 @@ out = "tests/helpers/mocks/JsonBindings.sol"
 include = ["tests/helpers/mocks/EIP712Types.sol"]
 
 [lint]
-ignore = ["src/dependencies/**/*", "tests/**/*"]
+ignore = ["src/dependencies/**/*", "tests/**/*", "script/**/*"]
 lint_on_build = false
 
 [profile.default.fuzz]
@@ -58,6 +61,7 @@ additional_compiler_profiles = []
 compilation_restrictions = []
 
 [rpc_endpoints]
+sepolia = "${RPC_SEPOLIA}"
 mainnet = "${RPC_MAINNET}"
 optimism = "${RPC_OPTIMISM}"
 avalanche = "${RPC_AVALANCHE}"
